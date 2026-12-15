@@ -4,7 +4,7 @@ Use this package when you need the r and s of an ECDSA signature in a certificat
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence).
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
 ## Install
 
