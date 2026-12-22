@@ -11,8 +11,8 @@ extension IETF.RFC.`3279`.`Ecdsa-Sig-Value` {
     }
 
     static func content(_ magnitude: [UInt8]) -> ArraySlice<UInt8> {
-        guard let first = magnitude.first, first & 0x80 != 0 else { return magnitude[...] }
-        return ([0] + magnitude)[...]
+        guard let first = magnitude.first, first & 0x80 != 0 else { return ArraySlice(magnitude) }
+        return ArraySlice([0] + magnitude)
     }
 }
 
