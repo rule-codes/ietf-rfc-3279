@@ -1,7 +1,7 @@
 public import ISO_8824
 
 extension IETF.RFC.`3279` {
-    @frozen public struct `Ecdsa-Sig-Value`: Hashable, Sendable {
+    @frozen public struct `Ecdsa-Sig-Value`: Hashable {
         public let r: [UInt8]
 
         public let s: [UInt8]
