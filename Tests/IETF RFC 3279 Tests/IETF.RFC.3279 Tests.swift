@@ -1,5 +1,5 @@
-import ISO_8824
-import ISO_8825
+import ISO_8824_1
+import ISO_8825_1
 import Testing
 
 @testable import IETF_RFC_3279
@@ -21,8 +21,8 @@ func octets(_ hex: String) -> [UInt8] {
     return result
 }
 
-func der(_ value: IETF.RFC.`3279`.`Ecdsa-Sig-Value`) throws(ISO.`8824`.Error) -> [UInt8] {
-    var serializer = ISO.`8825`.DER.Serializer()
+func der(_ value: IETF.RFC.`3279`.`Ecdsa-Sig-Value`) throws(ISO.`8824`.`1`.Error) -> [UInt8] {
+    var serializer = ISO.`8825`.`1`.DER.Serializer()
     try serializer.serialize(value)
     return serializer.serializedBytes
 }
@@ -64,28 +64,28 @@ extension `IETF.RFC.3279 Tests`.`Ecdsa-Sig-Value` {
 
     @Test
     func `A negative integer is refused`() {
-        #expect(throws: ISO.`8824`.Error.self) {
+        #expect(throws: ISO.`8824`.`1`.Error.self) {
             try IETF.RFC.`3279`.`Ecdsa-Sig-Value`(derEncoded: [0x30, 0x06, 0x02, 0x01, 0x81, 0x02, 0x01, 0x01])
         }
     }
 
     @Test
     func `A zero integer is refused`() {
-        #expect(throws: ISO.`8824`.Error.self) {
+        #expect(throws: ISO.`8824`.`1`.Error.self) {
             try IETF.RFC.`3279`.`Ecdsa-Sig-Value`(derEncoded: [0x30, 0x06, 0x02, 0x01, 0x00, 0x02, 0x01, 0x01])
         }
     }
 
     @Test
     func `A non-minimal integer is refused`() {
-        #expect(throws: ISO.`8824`.Error.self) {
+        #expect(throws: ISO.`8824`.`1`.Error.self) {
             try IETF.RFC.`3279`.`Ecdsa-Sig-Value`(derEncoded: [0x30, 0x07, 0x02, 0x02, 0x00, 0x01, 0x02, 0x01, 0x01])
         }
     }
 
     @Test
     func `A third integer is refused`() {
-        #expect(throws: ISO.`8824`.Error.self) {
+        #expect(throws: ISO.`8824`.`1`.Error.self) {
             try IETF.RFC.`3279`.`Ecdsa-Sig-Value`(
                 derEncoded: [0x30, 0x09, 0x02, 0x01, 0x01, 0x02, 0x01, 0x01, 0x02, 0x01, 0x01]
             )
