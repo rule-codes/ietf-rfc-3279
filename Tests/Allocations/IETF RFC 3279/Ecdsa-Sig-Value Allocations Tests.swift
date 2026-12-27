@@ -46,7 +46,7 @@
 
         @Test
         func `Ecdsa-Sig-Value.serialize(into:withIdentifier:) writes one sequence`() {
-            Self.record("IETF.RFC.`3279`.`Ecdsa-Sig-Value`.serialize(into:withIdentifier:)", expected: 3) {
+            Self.record("IETF.RFC.`3279`.`Ecdsa-Sig-Value`.serialize(into:withIdentifier:)", expected: 2) {
                 var serializer = ISO.`8825`.`1`.DER.Serializer()
                 do throws(ISO.`8824`.`1`.Error) {
                     try Self.value.serialize(into: &serializer, withIdentifier: .sequence)

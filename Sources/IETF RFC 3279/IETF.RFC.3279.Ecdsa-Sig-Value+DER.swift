@@ -9,11 +9,6 @@ extension IETF.RFC.`3279`.`Ecdsa-Sig-Value` {
         }
         return significant
     }
-
-    static func content(_ magnitude: [UInt8]) -> ArraySlice<UInt8> {
-        guard let first = magnitude.first, first & 0x80 != 0 else { return ArraySlice(magnitude) }
-        return ArraySlice([0] + magnitude)
-    }
 }
 
 extension IETF.RFC.`3279`.`Ecdsa-Sig-Value`: ISO.`8825`.`1`.DER.ImplicitlyTaggable {
@@ -31,8 +26,8 @@ extension IETF.RFC.`3279`.`Ecdsa-Sig-Value`: ISO.`8825`.`1`.DER.ImplicitlyTaggab
 
     public func serialize(into coder: inout ISO.`8825`.`1`.DER.Serializer, withIdentifier identifier: ISO.`8824`.`1`.Identifier) throws(ISO.`8824`.`1`.Error) {
         try coder.appendConstructedNode(identifier: identifier) { (coder: inout ISO.`8825`.`1`.DER.Serializer) throws(ISO.`8824`.`1`.Error) in
-            try coder.serialize(Self.content(self.r))
-            try coder.serialize(Self.content(self.s))
+            try coder.serialize(ArraySlice(self.r))
+            try coder.serialize(ArraySlice(self.s))
         }
     }
 }
